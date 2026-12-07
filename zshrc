@@ -17,3 +17,5 @@ eval "$(direnv hook zsh)"
 fpath=(/usr/local/share/zsh-completions $fpath)
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+alias gam="/home/scrogson/bin/gam7/gam"
