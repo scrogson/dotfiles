@@ -55,7 +55,12 @@ o.bind("SUPER + XF86MonBrightnessDown", "Toggle calculator", "calc-popup")
 
 -- Window management moved out of the way (was SUPER + key).
 hl.unbind("SUPER + W")
-o.bind("SUPER + Q", "Close window", hl.dsp.window.close())
+-- Close window is on SUPER + SHIFT + Q: plain SUPER + Q sits next to SUPER + TAB
+-- and kept closing windows by accident. That takes over Omarchy's calculator
+-- binding there (the calculator stays on XF86Calculator and SUPER + F1).
+hl.unbind("SUPER + Q")
+hl.unbind("SUPER + SHIFT + Q")
+o.bind("SUPER + SHIFT + Q", "Close window", hl.dsp.window.close())
 hl.unbind("SUPER + F")
 hl.unbind("SUPER + CTRL + F")
 o.bind("SUPER + CTRL + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
@@ -145,7 +150,7 @@ cmd("SUPER SHIFT", "bracketright", "Next tab", "CTRL", "Next")
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
 
