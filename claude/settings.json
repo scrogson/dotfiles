@@ -12,5 +12,18 @@
     "GIT_CONFIG_VALUE_2": "git@github.com:",
     "GIT_CONFIG_KEY_3": "credential.https://github.com.helper",
     "GIT_CONFIG_VALUE_3": "!gh auth git-credential"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
