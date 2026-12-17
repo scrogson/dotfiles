@@ -8,7 +8,10 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 keys="$HOME/.config/Yubico/u2f_keys"
-u2f='auth       sufficient   pam_u2f.so cue'
+# A fixed origin instead of pam_u2f's default, pam://<hostname>: keys
+# registered under the default stop working when the machine is renamed.
+origin='pam://yubikey'
+u2f="auth       sufficient   pam_u2f.so cue origin=$origin appid=$origin"
 
 echo "==> Installing pam-u2f"
 # pam-u2f also ships a polkit-agent-helper drop-in that lets polkit reach the key.
@@ -30,10 +33,10 @@ while true; do
   fi
   echo "    Touch the key when it blinks."
   if [[ -s $keys ]]; then
-    cred=$(pamu2fcfg -n) || { echo "    Registration failed; try again."; continue; }
+    cred=$(pamu2fcfg -n -o "$origin" -i "$origin") || { echo "    Registration failed; try again."; continue; }
     line="$(tr -d '\n' < "$keys")$cred"
   else
-    line=$(pamu2fcfg) || { echo "    Registration failed; try again."; continue; }
+    line=$(pamu2fcfg -o "$origin" -i "$origin") || { echo "    Registration failed; try again."; continue; }
   fi
   printf '%s\n' "$line" > "$keys.tmp"
   chmod 600 "$keys.tmp"
@@ -46,9 +49,10 @@ if [[ ! -s $keys ]]; then
 fi
 
 echo "==> sudo"
-if ! sudo grep -q pam_u2f /etc/pam.d/sudo; then
+if ! sudo grep -qxF "$u2f" /etc/pam.d/sudo; then
   sudo cp -a /etc/pam.d/sudo "/etc/pam.d/sudo.bak.$(date +%s)"
-  sudo sed -i "/^#%PAM-1.0/a $u2f" /etc/pam.d/sudo
+  # Replaces a pam_u2f line from before the fixed origin.
+  sudo sed -i -e '/pam_u2f/d' -e "/^#%PAM-1.0/a $u2f" /etc/pam.d/sudo
 fi
 
 echo "==> polkit (1Password system unlock, pkexec)"

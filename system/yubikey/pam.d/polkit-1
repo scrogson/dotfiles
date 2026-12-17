@@ -2,7 +2,7 @@
 # Local override of /usr/lib/pam.d/polkit-1: YubiKey touch (pam_u2f, keys in
 # ~/.config/Yubico/u2f_keys) first, falling back to the password.
 # Delete this file to restore the default.
-auth       sufficient   pam_u2f.so cue
+auth       sufficient   pam_u2f.so cue origin=pam://yubikey appid=pam://yubikey
 auth       include      system-auth
 account    include      system-auth
 password   include      system-auth
