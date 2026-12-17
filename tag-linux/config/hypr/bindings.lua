@@ -147,6 +147,25 @@ cmd("SUPER", "bracketright", "Forward", "ALT", "Right")
 cmd("SUPER SHIFT", "bracketleft", "Previous tab", "CTRL", "Prior")
 cmd("SUPER SHIFT", "bracketright", "Next tab", "CTRL", "Next")
 
+-- macOS-style Emacs line movement in GUI apps: CTRL + A / CTRL + E go to the
+-- start / end of the line. SUPER already covers the apps' own CTRL shortcuts
+-- (SUPER + A still selects all: its synthetic CTRL + A skips these bindings).
+-- Terminals get the original chord, where the shell and tmux already use it.
+local function line_key(key, send_key)
+  o.bind("CTRL + " .. key, "Line " .. send_key, function()
+    local window = hl.get_active_window()
+
+    if window and not is_terminal(window) then
+      send_shortcut_once("", send_key)
+    else
+      send_shortcut_once("CTRL", key)
+    end
+  end)
+end
+
+line_key("A", "Home")
+line_key("E", "End")
+
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
