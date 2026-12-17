@@ -22,7 +22,6 @@ linux-*
 aurora-*
 aura
 speakerguardd
-dotnet-runtime-bin  # provides Omarchy's dotnet-runtime on ARM
 
 # Installed by `just yubikey`
 pam-u2f
