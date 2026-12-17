@@ -5,6 +5,7 @@
 # CLI (mise comes with Omarchy as mise-bin)
 aws-cli-v2
 bat
+claude-code
 crane
 direnv
 eza
@@ -26,6 +27,7 @@ rcm
 ripgrep
 rust-analyzer
 starship
+tailscale
 tree-sitter-cli
 
 # From the repositories scripts/pacman-repos.sh adds
@@ -42,6 +44,7 @@ ttf-iosevka-nerd
 1password
 1password-cli
 google-chrome
+ghostty
 slack-desktop
 wezterm
 zoom  # x86_64-only
