@@ -89,6 +89,9 @@ case "$OS" in
     brew bundle --file="$DOTFILES/Brewfile"
     ;;
   Linux)
+    puts "Adding package repositories..."
+    "$DOTFILES/scripts/pacman-repos.sh"
+
     puts "Installing packages..."
     # Lines tagged "# x86_64-only" (e.g. zoom) have no build for other arches.
     if [ "$(uname -m)" = "x86_64" ]; then

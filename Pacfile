@@ -28,6 +28,10 @@ rust-analyzer
 starship
 tree-sitter-cli
 
+# From the repositories scripts/pacman-repos.sh adds
+rex
+rex-rune-bin
+
 # Fonts
 otf-font-awesome
 ttf-hack-nerd
