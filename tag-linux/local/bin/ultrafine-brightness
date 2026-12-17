@@ -1,0 +1,82 @@
+#!/usr/bin/python3 -I
+"""Brightness for the LG UltraFine (serial 008NTKFLR253) over its USB controls.
+
+Usage: ultrafine-brightness [+N%|N%-|N%]   (no argument prints the percentage)
+
+When the focused monitor is not this UltraFine, hands off to Omarchy's own
+omarchy-brightness-display, so other displays keep their normal behaviour.
+
+The display's HID descriptor claims 4-540, but the monitor really takes
+400 (dimmest) to 54000 (brightest), as a feature report of a little-endian
+uint32 brightness plus a uint16 transition duration. Reading it back right
+after a write returns the previous value, so the new value is never re-read.
+Access to /dev/hidraw* comes from the udev rule `just ultrafine` installs.
+"""
+import fcntl, glob, json, os, re, struct, subprocess, sys
+
+MONITOR = "LG Electronics LG UltraFine 008NTKFLR253"
+HID_ID = "0003:0000043E:00009A70"
+LO, HI = 400, 54000
+
+
+def focused_is_ultrafine():
+    try:
+        mons = json.loads(subprocess.run(["hyprctl", "monitors", "-j"], capture_output=True, text=True).stdout)
+    except (OSError, ValueError):
+        return False
+    return any(m.get("focused") and m.get("description") == MONITOR for m in mons)
+
+
+def find_hidraw():
+    for sys_path in glob.glob("/sys/class/hidraw/hidraw*"):
+        try:
+            with open(f"{sys_path}/device/uevent") as f:
+                if f"HID_ID={HID_ID}" not in f.read():
+                    continue
+            with open(f"{sys_path}/device/report_descriptor", "rb") as f:
+                if f.read(2) == b"\x05\x80":  # USB Monitor usage page: the brightness interface
+                    return "/dev/" + os.path.basename(sys_path)
+        except OSError:
+            pass
+    return None
+
+
+def pct_of(v):
+    return round((v - LO) * 100 / (HI - LO))
+
+
+def raw_of(p):
+    return LO + round(max(0, min(100, p)) * (HI - LO) / 100)
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--no-osd"]
+    osd = "--no-osd" not in sys.argv[1:]
+    if not focused_is_ultrafine():
+        os.execvp("omarchy-brightness-display", ["omarchy-brightness-display"] + sys.argv[1:])
+
+    dev = find_hidraw()
+    if not dev:
+        sys.exit("ultrafine-brightness: UltraFine brightness control not found")
+
+    with open(dev, "rb+", buffering=0) as f:
+        buf = bytearray(7)
+        fcntl.ioctl(f, 0xC0004807 | (len(buf) << 16), buf)  # HIDIOCGFEATURE
+        cur = pct_of(struct.unpack_from("<I", buf, 1)[0])
+        if not args:
+            print(cur)
+            return
+        m = re.fullmatch(r"(\+)?(\d{1,3})%(-)?", args[0])
+        if not m:
+            sys.exit(__doc__.split("\n\n")[1])
+        n = int(m.group(2))
+        target = cur + n if m.group(1) else cur - n if m.group(3) else n
+        target = max(0, min(100, target))
+        out = struct.pack("<BIH", 0, raw_of(target), 0)
+        fcntl.ioctl(f, 0xC0004806 | (len(out) << 16), bytearray(out))  # HIDIOCSFEATURE
+
+    if osd:
+        subprocess.run(["omarchy-osd", "-i", "brightness", "-p", str(target)])
+
+
+main()

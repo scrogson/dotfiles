@@ -52,7 +52,7 @@ o.bind("SUPER + XF86MonBrightnessDown", "Toggle calculator", "calc-popup")
 -- Brightness keys drive the LG UltraFine over its USB controls, which Omarchy's
 -- brightness script does not support. ultrafine-brightness acts only when that
 -- monitor is focused and otherwise hands off to omarchy-brightness-display.
--- Device access comes from /etc/udev/rules.d/70-lg-ultrafine-brightness.rules.
+-- Device access comes from the udev rule `just ultrafine` installs.
 o.rebind("XF86MonBrightnessUp", "Brightness up", "ultrafine-brightness +5%", { locked = true, repeating = true })
 o.rebind("XF86MonBrightnessDown", "Brightness down", "ultrafine-brightness 5%-", { locked = true, repeating = true })
 o.rebind("SHIFT + XF86MonBrightnessUp", "Brightness maximum", "ultrafine-brightness 100%", { locked = true, repeating = true })

@@ -1,0 +1,4 @@
+# Let the logged-in user set the LG UltraFine's brightness over its USB
+# controls (used by ultrafine-brightness; installed by `just ultrafine`). Only this LG
+# UltraFine display-controls device (043e:9a70) is affected.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="043e", ATTRS{idProduct}=="9a70", TAG+="uaccess"
