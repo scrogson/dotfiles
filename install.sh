@@ -137,17 +137,16 @@ case "$OS" in
     ;;
   Linux)
     # Omarchy launches terminals (Super+Return, etc.) through xdg-terminal-exec,
-    # which takes the first terminal in this list that is installed. Rex Rune's
-    # desktop entry says how to pass a command, cwd and title; Ghostty is the
-    # fallback. WezTerm's stock entry doesn't (it has no -e), so it gets an
-    # override with one that does, in case it's ever put back in the list.
-    puts "Setting Rex Rune as the default terminal..."
+    # which takes the first terminal in this list that is installed. Rex Rune is
+    # opened by hand rather than made the default: it opens a window per launch.
+    # WezTerm's stock entry has no -e, so it gets an override with one, in case
+    # it's ever put back in the list.
+    puts "Setting Ghostty as the default terminal..."
     mkdir -p "$HOME/.local/share/applications"
     ln -sf "$DOTFILES/config/omarchy/applications/org.wezfurlong.wezterm.desktop" "$HOME/.local/share/applications/"
     cat > "$HOME/.config/xdg-terminals.list" <<LIST
 # Terminal emulator preference order for xdg-terminal-exec
 # The first found and valid terminal will be used
-dev.shuv.rex-rune.desktop
 com.mitchellh.ghostty.desktop
 LIST
 
