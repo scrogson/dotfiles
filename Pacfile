@@ -1,5 +1,6 @@
 # Arch/Omarchy counterpart to the Brewfile, installed by install.sh with
 # `yay -S --needed`. One package per line; # starts a comment.
+# Tag a line "# x86_64-only" to skip it on ARM (aarch64).
 
 # CLI (mise comes with Omarchy as mise-bin)
 aws-cli-v2
@@ -39,4 +40,4 @@ ttf-iosevka-nerd
 google-chrome
 slack-desktop
 wezterm
-zoom
+zoom  # x86_64-only

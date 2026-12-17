@@ -90,7 +90,13 @@ case "$OS" in
     ;;
   Linux)
     puts "Installing packages..."
-    yay -S --needed --noconfirm $(sed -e 's/#.*//' "$DOTFILES/Pacfile")
+    # Lines tagged "# x86_64-only" (e.g. zoom) have no build for other arches.
+    if [ "$(uname -m)" = "x86_64" ]; then
+      packages="$(sed -e 's/#.*//' "$DOTFILES/Pacfile")"
+    else
+      packages="$(grep -v 'x86_64-only' "$DOTFILES/Pacfile" | sed -e 's/#.*//')"
+    fi
+    yay -S --needed --noconfirm $packages
     backup_conflicts
     ;;
 esac
