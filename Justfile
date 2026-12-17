@@ -65,6 +65,13 @@ omarchy:
 packages:
     ./scripts/package-drift.sh
 
+# A hostname, if given, also renames the machine and its Tailscale node.
+#
+# Set up SSH key-only login, Tailscale, Rex and Claude's signing key
+[linux]
+system hostname="":
+    ./scripts/system-setup.sh {{hostname}}
+
 # YubiKey for sudo, polkit dialogs and the lock screen (password stays as fallback)
 [linux]
 yubikey:

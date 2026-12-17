@@ -144,5 +144,8 @@ case "$OS" in
 # The first found and valid terminal will be used
 org.wezfurlong.wezterm.desktop
 LIST
+
+    puts "Setting up SSH, Tailscale, Rex and Claude's signing key..."
+    just --justfile "$DOTFILES/Justfile" --working-directory "$DOTFILES" system
     ;;
 esac

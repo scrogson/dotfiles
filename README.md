@@ -35,6 +35,7 @@ just link            # re-link dotfiles (rcup + lazygit/bat extras)
 just theme-watcher   # install/reload the light-dark theme launch agent
 just omarchy         # Omarchy: bar widget, bar layout, YubiKey-aware lock screen
 just yubikey         # Omarchy: YubiKey for sudo, polkit and the lock screen
+just system [name]   # Omarchy: SSH key-only login, Tailscale, Rex, Claude's signing key
 just packages        # Omarchy: installed packages missing from the Pacfile, and the reverse
 ```
 
