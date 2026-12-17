@@ -60,6 +60,11 @@ omarchy:
     omarchy restart shell
     @echo "✓ Omarchy bar widgets, shell settings, defaults and lock screen installed"
 
+# List packages installed but missing from the Pacfile, and the reverse
+[linux]
+packages:
+    ./scripts/package-drift.sh
+
 # YubiKey for sudo, polkit dialogs and the lock screen (password stays as fallback)
 [linux]
 yubikey:

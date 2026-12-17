@@ -1,0 +1,28 @@
+# Packages `just packages` leaves out of its drift report: ones the Omarchy
+# installer puts on this hardware that aren't in Omarchy's package lists.
+# One shell glob per line; # starts a comment.
+
+# Base system and boot
+base
+sudo
+curl
+gnupg
+e2fsprogs
+btrfs-progs
+iwd
+mkinitcpio
+limine*
+archlinuxarm-keyring
+
+# Omarchy and hardware support (e.g. Apple Silicon "aurora" packages)
+omarchy-*
+linux-*
+*-aurora
+*-aurora-*
+aurora-*
+aura
+speakerguardd
+
+# Installed by `just yubikey`
+pam-u2f
+libfido2
