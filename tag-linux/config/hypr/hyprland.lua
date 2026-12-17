@@ -28,6 +28,11 @@ require("default.hypr.toggles")
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
 
+-- Rex Rune is a terminal too: tag it like Omarchy's own terminals
+-- (default/hypr/apps/terminals.lua), so terminal theming applies and the
+-- SUPER-as-Cmd and CTRL + A / E bindings pass the original keys through.
+o.window("dev\\.shuv\\.rex-rune", { tag = "+terminal" })
+
 -- Tile Evince (PDF viewer). Omarchy's defaults tag it "floating-window" in
 -- default/hypr/apps/system.lua; later rules win, so this overrides that.
 o.window("org.gnome.Evince", { tag = "-floating-window" })
