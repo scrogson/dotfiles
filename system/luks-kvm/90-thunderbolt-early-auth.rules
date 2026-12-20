@@ -1,0 +1,11 @@
+# Authorize these Thunderbolt devices' PCIe tunnels as soon as they appear,
+# including in the initramfs, so the USB keyboard/mouse behind them work at the
+# LUKS prompt (boltd only runs after unlock). boltd already auto-authorizes them
+# after unlock (policy iommu); this only moves that earlier. DMA stays behind
+# the IOMMU. A UUID belongs to the monitor, not the Mac: find a new one with
+# `boltctl list` and add a line.
+#
+# LG UltraFine 5K
+ACTION=="add", SUBSYSTEM=="thunderbolt", ATTR{unique_id}=="c3030000-0052-5c1e-832c-7980aad25901", ATTR{authorized}=="0", ATTR{authorized}="1"
+# LG UltraFine 5K #2
+ACTION=="add", SUBSYSTEM=="thunderbolt", ATTR{unique_id}=="c2010000-0090-8f08-23aa-d303d050b11e", ATTR{authorized}=="0", ATTR{authorized}="1"

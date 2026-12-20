@@ -36,6 +36,7 @@ just theme-watcher   # install/reload the light-dark theme launch agent
 just omarchy         # Omarchy: bar widget, bar layout, YubiKey-aware lock screen
 just yubikey         # Omarchy: YubiKey for sudo, polkit and the lock screen
 just ultrafine       # Omarchy: brightness keys for the LG UltraFine
+just luks-kvm        # Omarchy on Apple Silicon: Thunderbolt monitor/keyboard at the LUKS prompt
 just system [name]   # Omarchy: SSH key-only login, Tailscale, Rex, Claude's signing key
 just packages        # Omarchy: installed packages missing from the Pacfile, and the reverse
 ```

@@ -152,5 +152,10 @@ LIST
 
     puts "Setting up SSH, Tailscale, Rex and Claude's signing key..."
     just --justfile "$DOTFILES/Justfile" --working-directory "$DOTFILES" system
+
+    # On an Apple Silicon Mac, a Thunderbolt monitor stays dark (and its USB
+    # dead) at the LUKS prompt without this; elsewhere it does nothing.
+    puts "Setting up the Thunderbolt monitor for the LUKS prompt..."
+    just --justfile "$DOTFILES/Justfile" --working-directory "$DOTFILES" luks-kvm
     ;;
 esac

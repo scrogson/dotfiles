@@ -82,6 +82,11 @@ yubikey:
 ultrafine:
     ./system/ultrafine/setup.sh
 
+# Apple Silicon: Thunderbolt monitor, keyboard and mouse at the LUKS prompt
+[linux]
+luks-kvm:
+    ./system/luks-kvm/setup.sh
+
 # Remap Caps Lock to Control via a launch agent (survives reboot)
 [macos]
 caps-to-control:
