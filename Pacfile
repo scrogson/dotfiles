@@ -44,6 +44,7 @@ ttf-iosevka-nerd
 1password
 1password-cli
 google-chrome
+zenity  # dialogs for Chrome (e.g. profile-in-use); without one it exits silently
 ghostty
 slack-desktop
 wezterm
