@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# claude-serve FOLDER NAME [SESSIONS]
+cd "$1" || exit 1
+while true; do
+  systemd-run --user --scope --slice=claude.slice \
+    -p OOMPolicy=continue \
+    claude remote-control --name "$2" \
+    --remote-control-session-name-prefix "$2" \
+    --spawn worktree --capacity "${3:-3}"
+  echo "Server stopped. Restarting in 15 seconds."
+  sleep 15
+done

@@ -1,0 +1,3 @@
+[Slice]
+MemoryMax=70%
+MemorySwapMax=2G

@@ -41,6 +41,18 @@ just system [name]   # Omarchy: SSH key-only login, Tailscale, Rex, Claude's sig
 just packages        # Omarchy: installed packages missing from the Pacfile, and the reverse
 ```
 
+### Claude servers (Linux only)
+
+`claude-serve FOLDER NAME [SESSIONS]` keeps a `claude remote-control` server
+running in FOLDER, restarting it 15 seconds after it stops. Every server runs
+in `claude.slice`, which caps all of them together at 70% of RAM and 2G of
+swap. To start one, open a Rex session with `rex new dotfiles`, go to the
+project folder, then run:
+
+```sh
+claude-serve . dotfiles 3
+```
+
 See [THEME_SWITCHING.md](THEME_SWITCHING.md) for how automatic light/dark
 switching works, and [wezterm.md](wezterm.md) for the terminal setup.
 
