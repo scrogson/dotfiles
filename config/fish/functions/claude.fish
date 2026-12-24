@@ -1,3 +1,3 @@
 function claude
-    command claude --dangerously-skip-permissions $argv
+    command claude $argv
 end
